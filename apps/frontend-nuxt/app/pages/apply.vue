@@ -20,6 +20,18 @@
           />
           <span id="applicantName-hint" class="field-hint">{{ $t('pages.apply.applicantNameHint') }}</span>
         </div>
+
+        <div class="form-group">
+          <label for="applicantEmail" class="required">{{ $t('pages.details.applicantEmail') }}</label>
+          <input 
+            id="applicantEmail" 
+            v-model="formData.applicantEmail" 
+            type="email" 
+            required
+            aria-required="true"
+            :aria-invalid="submitError && !formData.applicantEmail"
+          />
+        </div>
         
         <div class="form-group">
           <label for="permitType" class="required">{{ $t('pages.apply.permitType') }}</label>
@@ -90,6 +102,7 @@
 
 interface PermitFormData {
   applicantName: string
+  applicantEmail: string
   permitType: string
   description: string
 }
@@ -103,6 +116,7 @@ useHead({
 
 const formData = ref<PermitFormData>({
   applicantName: '',
+  applicantEmail: '',
   permitType: '',
   description: ''
 })
