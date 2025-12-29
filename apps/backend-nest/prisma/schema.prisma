@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ================================
+// Permit Application Domain Model
+// ================================
+
+enum PermitStatus {
+  Pending
+  Approved
+  Rejected
+}
+
+model PermitApplication {
+  id                String        @id @default(uuid())
+  applicationName   String        @map("application_name")
+  applicantEmail    String        @map("applicant_email")
+  permitType        String        @map("permit_type")
+  applicationStatus PermitStatus  @default(Pending) @map("application_status")
+  submittedAt       DateTime      @default(now())   @map("submitted_at")
+
+  @@map("permit_applications")
+}
+
+

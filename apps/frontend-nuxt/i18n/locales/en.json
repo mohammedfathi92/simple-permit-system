@@ -1,0 +1,75 @@
+{
+  "nav": {
+    "home": "Home",
+    "apply": "Apply",
+    "portal": "Permit Applications Portal",
+    "mainMenu": "Main Menu",
+    "skipToContent": "Skip to main content"
+  },
+  "pages": {
+    "home": {
+      "title": "Permit Applications",
+      "description": "View all submitted permit applications",
+      "loading": "Loading permit applications...",
+      "empty": "No permit applications",
+      "error": "Error"
+    },
+    "apply": {
+      "title": "Submit Permit Application",
+      "description": "Please fill out the form below to submit a new permit application",
+      "applicantName": "Applicant Name",
+      "applicantNameHint": "Please enter full name",
+      "permitType": "Permit Type",
+      "permitTypeHint": "Select the required permit type",
+      "selectPermitType": "Select permit type",
+      "description": "Application Description",
+      "descriptionHint": "Please describe the application details",
+      "submit": "Submit Application",
+      "submitting": "Submitting...",
+      "success": "Application submitted successfully! Redirecting to home page...",
+      "error": "Failed to submit application"
+    },
+    "details": {
+      "title": "Permit Application Details",
+      "back": "← Back to List",
+      "info": "Application Information",
+      "applicantName": "Applicant Name",
+      "applicantEmail": "Email Address",
+      "permitType": "Permit Type",
+      "status": "Application Status",
+      "submittedAt": "Submission Date",
+      "permitId": "Application ID",
+      "edit": "Edit Application",
+      "changeStatus": "Change Status",
+      "save": "Save Changes",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "newStatus": "New Status",
+      "notSpecified": "Not specified",
+      "noDescription": "No description",
+      "loading": "Loading permit details..."
+    }
+  },
+  "permitTypes": {
+    "construction": "Construction Permit",
+    "commercial": "Commercial Permit",
+    "residential": "Residential Permit",
+    "event": "Event Permit",
+    "parking": "Parking Permit",
+    "other": "Other"
+  },
+  "status": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "inReview": "Under Review"
+  },
+  "footer": {
+    "copyright": "Permit Applications Portal. All rights reserved."
+  },
+  "common": {
+    "required": "Required",
+    "optional": "Optional"
+  }
+}
+

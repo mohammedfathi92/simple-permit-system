@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: permit-portal-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: permit_portal
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./apps/backend-nest
+      dockerfile: Dockerfile
+    container_name: permit-portal-backend
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: postgres
+      DATABASE_NAME: permit_portal
+      NODE_ENV: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./apps/backend-nest:/app
+      - /app/node_modules
+
+  frontend:
+    build:
+      context: ./apps/frontend-nuxt
+      dockerfile: Dockerfile
+    container_name: permit-portal-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NUXT_PUBLIC_API_BASE: http://localhost:3000/api
+      BACKEND_API_URL: http://backend:3001
+      NODE_ENV: development
+    depends_on:
+      - backend
+    volumes:
+      - ./apps/frontend-nuxt:/app
+      - /app/node_modules
+
+volumes:
+  postgres_data:
+
